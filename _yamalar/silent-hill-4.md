@@ -8,7 +8,7 @@ durum: "Tamamlandı"
 kapak: ""                # Kapak görselini assets/img/ içine koyup yolunu yaz: "/assets/img/sh4.jpg"
 dosya: "SH4_Turkce_Yama_V5.zip"
 boyut: ""                # örn. "4 MB"
-indirme_linki: ""        # Zip'i yüklediğin yerin linki (GitHub Releases, Drive, Mega...)
+indirme_linki: "https://github.com/13THZOGII/13thzogii.github.io/releases/download/v5/SH4_Turkce_Yama_V5.zip"
 
 claude_notu: "Çeviriyi oyunun İspanyolca metin dosyalarının üzerine yazdık. Dosyaların boyutu ve yapısı hiç değişmediği için oyunun çökme riski çok düşük. Bunun bedeli, Türkçe satırların İspanyolcadan uzun olamaması oldu, bu yüzden bazı cümleler kısaldı. Oyunun fontunda ğ, ş ve ı yoktu. Sıkıştırılmış font dosyasını çözüp bu harfleri piksel piksel kendimiz çizdik."
 
@@ -18,7 +18,7 @@ surumler:
     notlar:
       - "Oyunun harfleri asıl çizdiği fontun fontdata_kr.bin olduğu bulundu."
       - "ğ, ş, ı, Ğ, Ş, İ bu fontun iki boyutuna da çizildi. Tüm Türkçe harfler artık oyunda görünüyor."
-      - "Paket 14 dosyaya çıktı."
+      - "Paket 13 dosyaya çıktı."
   - surum: "V4"
     tarih: ""
     notlar:
