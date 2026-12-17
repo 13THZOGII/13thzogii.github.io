@@ -9,18 +9,14 @@ description: Oyunlar, Türkçe yamalar ve yazılar. Hepsi tek bir arşivde.
 lang: tr
 timezone: Europe/Istanbul
 
-# Depo adın "kullaniciadin.github.io" ise bunu boş bırak.
-# Başka bir ad verdiysen (örn. "hokusai"), buraya "/hokusai" yaz.
 baseurl: ""
 
-# İletişim bilgilerin. Boş bıraktıkların sitede görünmez.
 iletisim:
-  eposta: ""      # örn. ornek@gmail.com
-  discord: ""     # örn. https://discord.gg/xxxx
-  youtube: ""     # örn. https://www.youtube.com/@kanalin
-  diger: ""       # örn. https://x.com/hesabin
+  eposta: "kemaldemiir00@gmail.com"
+  discord: ""
+  youtube: "https://www.youtube.com/@ZOGII"
+  diger: "" 
 
-# ── Bu kısımdan sonrasına dokunmana gerek yok ──
 markdown: kramdown
 
 collections:
