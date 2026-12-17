@@ -1,0 +1,47 @@
+---
+layout: default
+bolum: ana
+tema: ana
+---
+<section class="giris">
+  <p class="ust-etiket">&gt; KİŞİSEL ARŞİV_</p>
+  <h1>Oyunlar, yamalar ve yazılar. Hepsi tek bir arşivde.</h1>
+  <p class="giris-metin">[Kendini birkaç cümleyle anlattığın kısa tanıtım yazısı buraya gelecek. Bu metni index.html dosyasından değiştirebilirsin.]</p>
+</section>
+
+{% if site.data.simdi.oynuyorum != "" or site.data.simdi.yaziyorum != "" %}
+<div class="simdi">
+  {% if site.data.simdi.oynuyorum and site.data.simdi.oynuyorum != "" %}
+  <div class="simdi-kutu"><span class="isik isik-yesil" aria-hidden="true"></span><div><div class="simdi-etiket">ŞU AN OYNUYORUM</div><div class="simdi-ad">{{ site.data.simdi.oynuyorum }}</div></div></div>
+  {% endif %}
+  {% if site.data.simdi.yaziyorum and site.data.simdi.yaziyorum != "" %}
+  <div class="simdi-kutu"><span class="isik isik-altin" aria-hidden="true"></span><div><div class="simdi-etiket">ŞU AN YAZIYORUM</div><div class="simdi-ad">{{ site.data.simdi.yaziyorum }}</div></div></div>
+  {% endif %}
+</div>
+{% endif %}
+
+<div class="bolum-kartlari">
+  <a class="bk bk-yama" href="{{ '/yamalar/' | relative_url }}">
+    <span class="bk-baslik">TÜRKÇE YAMALAR</span>
+    <span class="bk-metin">Yaptığım çeviriler, kurulum adımları ve indirme linkleri.</span>
+  </a>
+  <a class="bk bk-inceleme" href="{{ '/incelemeler/' | relative_url }}">
+    <span class="bk-baslik">İNCELEMELER</span>
+    <span class="bk-metin">Oynadığım oyunlar üzerine puanlı inceleme yazıları.</span>
+  </a>
+  <a class="bk bk-yazi" href="{{ '/yazilar/' | relative_url }}">
+    <span class="bk-baslik">Yazılar</span>
+    <span class="bk-metin">Öyküler, denemeler ve kendi kalemimden çıkan her şey.</span>
+  </a>
+</div>
+
+<h2 class="ara-baslik">SON EKLENENLER</h2>
+{% assign hepsi = site.yamalar | concat: site.incelemeler | concat: site.yazilar | sort: "tarih", "last" | reverse %}
+<div class="son-liste">
+  {% for d in hepsi limit: 6 %}
+    {% case d.collection %}{% when 'yamalar' %}{% assign tur = 'Yama' %}{% when 'incelemeler' %}{% assign tur = 'İnceleme' %}{% else %}{% assign tur = 'Yazı' %}{% endcase %}
+    <a class="son-satir" href="{{ d.url | relative_url }}"><span>{{ tur }} · {{ d.baslik }}</span>{% if d.tarih %}<span class="soluk">{{ d.tarih | date: '%d.%m.%Y' }}</span>{% endif %}</a>
+  {% else %}
+    <p class="soluk">Henüz bir şey eklenmedi.</p>
+  {% endfor %}
+</div>

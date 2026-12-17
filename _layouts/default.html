@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% if page.baslik %}{{ page.baslik }} · {% elsif page.title %}{{ page.title }} · {% endif %}{{ site.title }}</title>
+<meta name="description" content="{{ page.ozet | default: site.description | strip_html | escape }}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&family=Bebas+Neue&family=Inter:wght@400;600;800&family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Space+Grotesk:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="{{ '/assets/css/stil.css' | relative_url }}">
+</head>
+<body class="tema-{{ page.tema | default: 'ana' }}">
+<div class="kap">
+  <header class="ust">
+    <a class="logo" href="{{ '/' | relative_url }}">{{ site.title | upcase }}</a>
+    <nav class="menu" aria-label="Ana menü">
+      <a href="{{ '/' | relative_url }}"{% if page.bolum == 'ana' %} class="aktif" aria-current="page"{% endif %}>Ana Sayfa</a>
+      <a href="{{ '/yamalar/' | relative_url }}"{% if page.bolum == 'yamalar' %} class="aktif" aria-current="page"{% endif %}>Türkçe Yamalar</a>
+      <a href="{{ '/incelemeler/' | relative_url }}"{% if page.bolum == 'incelemeler' %} class="aktif" aria-current="page"{% endif %}>İncelemeler</a>
+      <a href="{{ '/yazilar/' | relative_url }}"{% if page.bolum == 'yazilar' %} class="aktif" aria-current="page"{% endif %}>Yazılar</a>
+      <a href="{{ '/hakkimda/' | relative_url }}"{% if page.bolum == 'hakkimda' %} class="aktif" aria-current="page"{% endif %}>Hakkımda</a>
+    </nav>
+  </header>
+  <main>
+{{ content }}
+  </main>
+  <footer class="alt">© {{ site.time | date: '%Y' }} {{ site.title }}</footer>
+</div>
+</body>
+</html>

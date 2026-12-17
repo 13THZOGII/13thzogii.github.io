@@ -1,0 +1,26 @@
+---
+layout: default
+title: Yazılar
+bolum: yazilar
+tema: yazi
+permalink: /yazilar/
+---
+<section class="sayfa-giris ortali">
+  <div class="susler" aria-hidden="true">✦ ✦ ✦</div>
+  <h1>Yazılar</h1>
+  <p class="giris-metin">Öyküler, denemeler, yarım kalmış cümleler. Bir kütüphanenin en arka rafı.</p>
+</section>
+
+{% assign yazilar = site.yazilar | sort: "tarih", "last" | reverse %}
+<div class="yazi-liste">
+{% for y in yazilar %}
+  <article class="yazi-satir">
+    <div class="tur">{{ y.tur | upcase }}{% if y.seri %} · {{ y.seri | upcase }}{% if y.bolum_no %}, BÖLÜM {{ y.bolum_no }}{% endif %}{% endif %}{% if y.tarih %} · {{ y.tarih | date: '%d.%m.%Y' }}{% endif %}</div>
+    <h2><a href="{{ y.url | relative_url }}">{{ y.baslik }}</a></h2>
+    <p>{{ y.ozet | default: y.excerpt | strip_html | truncate: 200 }}</p>
+    <a class="devam" href="{{ y.url | relative_url }}">Okumaya devam et →</a>
+  </article>
+{% else %}
+  <p class="bos">İlk yazı yakında bu rafta.</p>
+{% endfor %}
+</div>

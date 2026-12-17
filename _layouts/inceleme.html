@@ -1,0 +1,28 @@
+---
+layout: default
+---
+<a class="geri" href="{{ '/incelemeler/' | relative_url }}">◂ Tüm incelemeler</a>
+<article class="inceleme-sayfa">
+  <header class="inceleme-ust">
+    <div class="puan puan-buyuk"><span>{{ page.puan }}</span><small>/ 10</small></div>
+    <div>
+      <div class="meta">{{ page.platform | upcase }}{% if page.sure %} · {{ page.sure | upcase }}{% endif %}{% if page.tarih %} · {{ page.tarih | date: '%d.%m.%Y' }}{% endif %}</div>
+      <h1>{{ page.baslik }}</h1>
+    </div>
+  </header>
+
+  <div class="metin">
+{{ content }}
+  </div>
+
+  {% if page.youtube and page.youtube != "" %}
+    {% if page.youtube contains "v=" %}
+      {% assign yt = page.youtube | split: "v=" | last | split: "&" | first %}
+    {% else %}
+      {% assign yt = page.youtube | split: "?" | first | split: "/" | last %}
+    {% endif %}
+  <h2 class="ara-baslik">GAMEPLAY VİDEOSU</h2>
+  <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/{{ yt }}" title="{{ page.baslik }} gameplay videosu" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+  <p><a class="dugme" href="{{ page.youtube }}">YouTube'da aç</a></p>
+  {% endif %}
+</article>

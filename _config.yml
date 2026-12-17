@@ -1,0 +1,47 @@
+# ─────────────────────────────────────────────
+#  HOKUSAI ARCHIVE · site ayarları
+#  Bu dosyayı değiştirdikten sonra sitenin
+#  güncellenmesi 1-2 dakika sürebilir.
+# ─────────────────────────────────────────────
+
+title: Hokusai Archive
+description: Oyunlar, Türkçe yamalar ve yazılar. Hepsi tek bir arşivde.
+lang: tr
+timezone: Europe/Istanbul
+
+# Depo adın "kullaniciadin.github.io" ise bunu boş bırak.
+# Başka bir ad verdiysen (örn. "hokusai"), buraya "/hokusai" yaz.
+baseurl: ""
+
+# İletişim bilgilerin. Boş bıraktıkların sitede görünmez.
+iletisim:
+  eposta: ""      # örn. ornek@gmail.com
+  discord: ""     # örn. https://discord.gg/xxxx
+  youtube: ""     # örn. https://www.youtube.com/@kanalin
+  diger: ""       # örn. https://x.com/hesabin
+
+# ── Bu kısımdan sonrasına dokunmana gerek yok ──
+markdown: kramdown
+
+collections:
+  yamalar:
+    output: true
+    permalink: /yamalar/:name/
+  incelemeler:
+    output: true
+    permalink: /incelemeler/:name/
+  yazilar:
+    output: true
+    permalink: /yazilar/:name/
+
+defaults:
+  - scope: { path: "", type: yamalar }
+    values: { layout: yama, bolum: yamalar, tema: yama }
+  - scope: { path: "", type: incelemeler }
+    values: { layout: inceleme, bolum: incelemeler, tema: inceleme }
+  - scope: { path: "", type: yazilar }
+    values: { layout: yazi, bolum: yazilar, tema: yazi }
+
+exclude:
+  - NASIL-KULLANILIR.md
+  - README.md

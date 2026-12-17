@@ -1,0 +1,36 @@
+---
+layout: default
+title: Türkçe Yamalar
+bolum: yamalar
+tema: yama
+permalink: /yamalar/
+---
+<section class="sayfa-giris">
+  <p class="ust-etiket">INSERT COIN ▸ YAMA SEÇ</p>
+  <h1>TÜRKÇE YAMALAR</h1>
+  <p class="giris-metin">Her yamanın sürümü, uyumlu olduğu oyun sürümü ve kurulum notları kendi sayfasında.</p>
+</section>
+
+{% assign yamalar = site.yamalar | sort: "tarih", "last" | reverse %}
+<div class="yama-izgara">
+{% for y in yamalar %}
+  <article class="yama-kart">
+    <a class="yama-kapak" href="{{ y.url | relative_url }}" tabindex="-1" aria-hidden="true">
+      {% if y.kapak and y.kapak != "" %}<img src="{{ y.kapak | relative_url }}" alt="" loading="lazy">{% else %}<span>{{ y.baslik }}</span>{% endif %}
+    </a>
+    <div class="yama-govde">
+      <h2><a href="{{ y.url | relative_url }}">{{ y.baslik | upcase }}</a></h2>
+      <div>Yama sürümü: <span class="vurgu">{{ y.surum }}</span></div>
+      <div>Oyun sürümü: {{ y.oyun_surumu }}</div>
+      <div>Durum: <span class="vurgu">{{ y.durum }}</span></div>
+      {% if y.ilerleme %}
+      <div class="ilerleme" role="img" aria-label="Çeviri yüzde {{ y.ilerleme }} tamamlandı"><span style="width: {{ y.ilerleme }}%"></span></div>
+      <div class="soluk">%{{ y.ilerleme }} çevrildi</div>
+      {% endif %}
+      <a class="dugme dugme-dolu" href="{{ y.url | relative_url }}">Detaylar ▸</a>
+    </div>
+  </article>
+{% else %}
+  <p>Henüz yama eklenmedi.</p>
+{% endfor %}
+</div>

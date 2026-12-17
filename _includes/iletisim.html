@@ -1,0 +1,7 @@
+<div class="iletisim" id="iletisim">
+  {% if site.iletisim.eposta != "" %}<a class="dugme dugme-dolu" href="mailto:{{ site.iletisim.eposta }}">E-posta</a>{% endif %}
+  {% if site.iletisim.discord != "" %}<a class="dugme" href="{{ site.iletisim.discord }}">Discord</a>{% endif %}
+  {% if site.iletisim.youtube != "" %}<a class="dugme" href="{{ site.iletisim.youtube }}">YouTube</a>{% endif %}
+  {% if site.iletisim.diger != "" %}<a class="dugme" href="{{ site.iletisim.diger }}">Diğer hesabım</a>{% endif %}
+  {% if site.iletisim.eposta == "" and site.iletisim.discord == "" and site.iletisim.youtube == "" and site.iletisim.diger == "" %}<p class="soluk">[İletişim bilgilerini _config.yml dosyasına ekle.]</p>{% endif %}
+</div>

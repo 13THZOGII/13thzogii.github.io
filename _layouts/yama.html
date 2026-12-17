@@ -1,0 +1,74 @@
+---
+layout: default
+---
+<a class="geri" href="{{ '/yamalar/' | relative_url }}">◂ Tüm yamalar</a>
+
+<section class="yama-ust">
+  <div class="yama-ust-kapak">
+    {% if page.kapak and page.kapak != "" %}<img src="{{ page.kapak | relative_url }}" alt="{{ page.baslik }} kapak görseli">{% else %}<span>{{ page.baslik }}</span>{% endif %}
+  </div>
+  <div class="yama-ust-bilgi">
+    <p class="ust-etiket">TÜRKÇE YAMA</p>
+    <h1>{{ page.baslik | upcase }}</h1>
+    <div class="cipler">
+      <span>Yama: <span class="vurgu">{{ page.surum }}</span></span>
+      <span>Oyun sürümü: {{ page.oyun_surumu }}</span>
+      <span>Durum: <span class="vurgu">{{ page.durum }}</span></span>
+    </div>
+    <a class="dugme dugme-dolu" href="#indir">▼ İNDİRMEYE GİT</a>
+  </div>
+</section>
+
+<h2 class="ara-baslik">&gt; HAKKINDA</h2>
+<div class="metin">
+{{ content }}
+{% if page.claude_notu %}
+  <div class="claude-kutu">
+    <div class="vurgu">★ Bu yama Claude ile birlikte hazırlandı.</div>
+    <p>{{ page.claude_notu }}</p>
+  </div>
+{% endif %}
+</div>
+
+{% if page.surumler %}
+<h2 class="ara-baslik">&gt; YAMA NOTLARI</h2>
+<div class="surumler">
+  {% for s in page.surumler %}
+  <div class="surum">
+    <div class="surum-etiket"><div class="surum-no">{{ s.surum }}</div>{% if s.tarih and s.tarih != "" %}<div class="soluk">{{ s.tarih }}</div>{% endif %}</div>
+    <ul>{% for n in s.notlar %}<li>{{ n }}</li>{% endfor %}</ul>
+  </div>
+  {% endfor %}
+  {% if page.bilinen %}<p class="soluk">{{ page.bilinen }}</p>{% endif %}
+</div>
+{% endif %}
+
+{% if page.kurulum %}
+<h2 class="ara-baslik">&gt; KURULUM</h2>
+<ol class="adimlar">
+  {% for a in page.kurulum %}<li><span class="adim-no">{{ forloop.index }}</span><span>{{ a }}</span></li>{% endfor %}
+</ol>
+<p class="uyari">! Kurmadan önce oyunun orijinal dosyalarını yedeklemeyi unutma.</p>
+{% endif %}
+
+<section id="indir" class="indir-kutu">
+  <div>
+    <div class="indir-baslik">İNDİR</div>
+    <div>{{ page.dosya }}</div>
+    <div class="soluk">Sürüm {{ page.surum }}{% if page.boyut and page.boyut != "" %} · Boyut: {{ page.boyut }}{% endif %}</div>
+  </div>
+  {% if page.indirme_linki and page.indirme_linki != "" %}
+  <a class="dugme dugme-indir" href="{{ page.indirme_linki }}">▼ YAMAYI İNDİR</a>
+  {% else %}
+  <span class="dugme dugme-pasif">İndirme linki yakında</span>
+  {% endif %}
+</section>
+
+<div class="hata-kutu">
+  <span>Çeviride hata ya da oyunda sorun mu gördün?</span>
+  {% if site.iletisim.eposta != "" %}
+  <a class="dugme" href="mailto:{{ site.iletisim.eposta }}?subject={{ page.baslik | append: ' Türkçe yama - hata bildirimi' | uri_escape }}">✉ Hata bildir</a>
+  {% else %}
+  <a class="dugme" href="{{ '/hakkimda/#iletisim' | relative_url }}">✉ Hata bildir</a>
+  {% endif %}
+</div>

@@ -1,0 +1,31 @@
+---
+layout: default
+title: İncelemeler
+bolum: incelemeler
+tema: inceleme
+permalink: /incelemeler/
+---
+<section class="sayfa-giris">
+  <p class="ust-etiket">OYUN DERGİSİ GİBİ</p>
+  <h1>İNCELEMELER</h1>
+</section>
+
+{% assign incelemeler = site.incelemeler | sort: "tarih", "last" | reverse %}
+<div class="inceleme-liste">
+{% for i in incelemeler %}
+  <article class="inceleme-satir">
+    <div class="puan"><span>{{ i.puan }}</span><small>/ 10</small></div>
+    <div class="inceleme-metin">
+      <div class="meta">{{ i.platform | upcase }}{% if i.sure %} · {{ i.sure | upcase }}{% endif %}{% if i.tarih %} · {{ i.tarih | date: '%d.%m.%Y' }}{% endif %}</div>
+      <h2><a href="{{ i.url | relative_url }}">{{ i.baslik }}</a></h2>
+      <p>{{ i.ozet | default: i.excerpt | strip_html | truncate: 220 }}</p>
+      <div class="dugmeler">
+        <a class="dugme dugme-dolu" href="{{ i.url | relative_url }}">İNCELEMEYİ OKU</a>
+        {% if i.youtube and i.youtube != "" %}<a class="dugme" href="{{ i.youtube }}"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14"><path d="M3 1.5v11l9-5.5z" fill="currentColor"/></svg> GAMEPLAY VİDEOSU · YOUTUBE</a>{% endif %}
+      </div>
+    </div>
+  </article>
+{% else %}
+  <p class="bos">İlk inceleme yakında burada.</p>
+{% endfor %}
+</div>

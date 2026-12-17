@@ -1,0 +1,14 @@
+---
+layout: default
+---
+<a class="geri" href="{{ '/yazilar/' | relative_url }}">◂ Tüm yazılar</a>
+<article class="yazi-sayfa">
+  <header>
+    <div class="tur">{{ page.tur | upcase }}{% if page.seri %} · {{ page.seri | upcase }}{% if page.bolum_no %}, BÖLÜM {{ page.bolum_no }}{% endif %}{% endif %}{% if page.tarih %} · {{ page.tarih | date: '%d.%m.%Y' }}{% endif %}</div>
+    <h1>{{ page.baslik }}</h1>
+    <div class="susler" aria-hidden="true">✦</div>
+  </header>
+  <div class="metin">
+{{ content }}
+  </div>
+</article>
