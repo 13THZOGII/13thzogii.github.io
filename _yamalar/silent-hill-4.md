@@ -4,10 +4,10 @@ tarih: 2026-12-13
 surum: "V5"
 oyun_surumu: "PC (GOG)"
 durum: "Tamamlandı"
-# ilerleme: 100          # Devam eden yamalarda yüzdeyi yaz, kartta çubuk çıkar.
-kapak: ""                # Kapak görselini assets/img/ içine koyup yolunu yaz: "/assets/img/sh4.jpg"
+# ilerleme: 100
+kapak: ""C:\Users\KEMAL\Downloads\hokusai-archive\hokusai-archive\assets\img\sh4_1.jpg""
 dosya: "SH4_Turkce_Yama_V5.zip"
-boyut: ""                # örn. "4 MB"
+boyut: "0,79 MB"                
 indirme_linki: "https://github.com/13THZOGII/13thzogii.github.io/releases/download/v5/SH4_Turkce_Yama_V5.zip"
 
 claude_notu: "Çeviriyi oyunun İspanyolca metin dosyalarının üzerine yazdık. Dosyaların boyutu ve yapısı hiç değişmediği için oyunun çökme riski çok düşük. Bunun bedeli, Türkçe satırların İspanyolcadan uzun olamaması oldu, bu yüzden bazı cümleler kısaldı. Oyunun fontunda ğ, ş ve ı yoktu. Sıkıştırılmış font dosyasını çözüp bu harfleri piksel piksel kendimiz çizdik."
@@ -47,7 +47,7 @@ bilinen: "Bilinen durumlar: Daire dışındaki bölümler oyun içinde tam test 
 kurulum:
   - "Oyunun data klasörünün tamamını yedekle (fontdata.bin ve fontdata_kr.bin dahil)."
   - "İndirdiğin SH4_Turkce_Yama_V5.zip dosyasını bir klasöre çıkar."
-  - "İçindeki 14 dosyayı oyunun data klasörüne kopyala ve hepsinin üzerine yaz."
+  - "İçindeki 13 dosyayı oyunun data klasörüne kopyala ve hepsinin üzerine yaz."
   - "Oyunu İspanyolca dilde başlat. Yazılar Türkçe görünecek."
 ---
 
