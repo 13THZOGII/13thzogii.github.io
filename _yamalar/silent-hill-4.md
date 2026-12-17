@@ -5,7 +5,7 @@ surum: "V5"
 oyun_surumu: "PC (GOG)"
 durum: "Tamamlandı"
 # ilerleme: 100
-kapak: "/assets/img/sh4_1.jpg"
+kapak: "/assets/css/img/sh4_1.jpg"
 dosya: "SH4_Turkce_Yama_V5.zip"
 boyut: "0,79 MB"                
 indirme_linki: "https://github.com/13THZOGII/13thzogii.github.io/releases/download/v5/SH4_Turkce_Yama_V5.zip"
