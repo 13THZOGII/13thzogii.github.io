@@ -52,5 +52,3 @@ kurulum:
 ---
 
 Oyunun bütün metinleri Türkçe: diyaloglar, eşyalar, notlar, Kızıl Günlük sayfaları, menüler, kayıt ekranları ve sonlar. Yaklaşık 5.000 satır, 11 metin dosyası. Türkçe harflerin hepsi (ç, ğ, ı, İ, ö, ş, ü) oyunda düzgün görünüyor.
-
-[Buraya kendi cümlelerini ekle: neden Silent Hill 4?]
