@@ -9,11 +9,11 @@ permalink: /hakkimda/
 <section class="sayfa-giris" markdown="1">
 <p class="ust-etiket">&gt; HAKKIMDA_</p>
 
-# Merhaba, ben [Adın].
+# Merhaba, ben Kemal.
 
-[Kendini anlat: ne zamandır oyun oynuyorsun, seni yazmaya iten ne oldu, Hokusai Archive adı nereden geliyor.]
+Bir yandan sevdiğim oyunlara Türkçe yama yapıyor, bir yandan da kendimce yazılar yazıyorum: kimi zaman bir oyun üzerine, kimi zaman bambaşka bir hikâye. Burası, bütün bunları bir araya topladığım arşivim.
 
-[Neden Türkçe yama yapıyorsun? Bu işe nasıl başladın?]
+Türkçe yama yapmamın sebebi basit: Bir oyunun hikâyesini kendi dilinde okumak bambaşka bir deneyim. Sevdiğim pek çok oyun hiçbir zaman Türkçeye çevrilmedi, bu yüzden birçok oyuncu o hikâyeleri ya yarım anlayarak oynadı ya da hiç oynamadı. Ben de o oyunlardan bazılarını kendi elimle Türkçeye kazandırmaya karar verdim. Her yama benim için hem bir öğrenme süreci hem de sevdiğim bir oyuna teşekkür etmenin bir yolu. Umarım sen de bu oyunları kendi dilinde oynamanın tadını çıkarırsın.
 </section>
 
 <h2 class="ara-baslik">BURADA NELER VAR</h2>
